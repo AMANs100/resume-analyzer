@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Predictive Recruitment Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    <div class="container">
+        <header>
+            <h1>Smart Resume <span class="highlight">Predictive Engine</span></h1>
+            <p>AI-powered parsing & precision skill matching</p>
+        </header>
+
+        <main>
+            <div class="input-section glass-panel">
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="resume-upload" accept="application/pdf" hidden>
+                    <div class="upload-icon">📄</div>
+                    <h3>Drag & Drop Resume (PDF)</h3>
+                    <p>or click to browse files</p>
+                    <div id="file-name-display" class="file-name"></div>
+                </div>
+
+                <div class="jd-area">
+                    <label for="job-description">Job Description</label>
+                    <textarea id="job-description" placeholder="Paste the target job description here..."></textarea>
+                </div>
+
+                <button id="analyze-btn" class="primary-btn">
+                    <span class="btn-text">Analyze Candidate</span>
+                    <div class="spinner" id="btn-spinner"></div>
+                </button>
+            </div>
+
+            <div class="results-section glass-panel hidden" id="results-section">
+                <h2>Analysis Results</h2>
+                
+                <div class="score-container">
+                    <div class="circular-progress" id="score-circle">
+                        <span class="progress-value" id="score-value">0%</span>
+                    </div>
+                    <div class="score-text">
+                        <h3>Match Score</h3>
+                        <p>Predictive compatibility based on NLP analysis</p>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h4>Candidate Details</h4>
+                        <p><strong>Name:</strong> <span id="res-name">-</span></p>
+                        <p><strong>Email:</strong> <span id="res-email">-</span></p>
+                        <p><strong>Phone:</strong> <span id="res-phone">-</span></p>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <h4>Skill Match</h4>
+                        <p class="success-text"><strong>Matched:</strong> <span id="res-matched">-</span></p>
+                        <p class="danger-text"><strong>Missing:</strong> <span id="res-missing">-</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="error-toast hidden" id="error-toast"></div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
